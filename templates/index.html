@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2 class="mode-title">
+    Mode: {{ "Multiplayer" if mode=="multi" else "Vs Smart AI" }}
+</h2>
+
+<div class="board">
+
+    {% if win_line %}
+    <div class="win-line {{ win_line }}"></div>
+    {% endif %}
+
+    {% for i in range(9) %}
+    <form method="post">
+        <button class="cell" name="cell" value="{{ i }}">
+            {{ board[i] }}
+        </button>
+    </form>
+    {% endfor %}
+</div>
+
+{% if winner %}
+<h2 class="winner">
+    {% if winner == "Draw" %}
+        Match Draw!
+    {% else %}
+        Player {{ winner }} Wins!
+    {% endif %}
+</h2>
+{% endif %}
+
+<a href="/reset" class="btn">Restart</a>
+<a href="/" class="btn back">Back to Home</a>
+
+</body>
+</html>
